@@ -36,3 +36,18 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
    * *How pointers work in Go (`&` address-of vs `*` dereference).*
    * *Why Go uses pointers (mutability, efficiency, optional fields in PATCH).*
    * *What `defer` does and why it prevents memory leaks and deadlocks.*
+
+8. [**08. What Is a Mutex? (`sync.Mutex` & `sync.RWMutex`)**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/08_mutex_explained.md)
+   * *The single-restroom lock analogy.*
+   * *Why maps crash without mutexes (`fatal error: concurrent map writes`).*
+   * *Difference between `sync.Mutex` and `sync.RWMutex` (readers vs writers).*
+
+9. [**09. What Is `context.Context` in Go?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/09_context_explained.md)
+   * *The mission backpack analogy.*
+   * *Why context prevents wasted database and CPU work on cancelled requests.*
+   * *Timeouts, cancellation signals, and request-scoped values (`X-Request-ID`).*
+
+10. [**10. What Are Closures in Go?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/10_closures_explained.md)
+    * *How functions capture variables from outer scopes.*
+    * *Counter generator example.*
+    * *Real-world usage: HTTP middleware factories and goroutines.*
