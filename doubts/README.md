@@ -1,0 +1,33 @@
+# ❓ Doubts & Learning Q&A Archive
+
+This folder contains dedicated, easy-to-read answers to all the questions asked while building this Go REST API project.
+
+---
+
+## 📑 Table of Contents
+
+1. [**01. Port Collision & Codebase Architecture**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/01_port_collision_and_architecture.md)
+   * *What does "bind: Only one usage of each socket address" mean?*
+   * *How do I understand this Go codebase coming from Java / Spring Boot?*
+
+2. [**02. Adding a GET API at the Root `/` Endpoint**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/02_root_endpoint_and_routing.md)
+   * *Why `GET /{$}` instead of `GET /` in Go 1.22+?*
+   * *How is it wired into the router?*
+
+3. [**03. Why Were There Two `main.go` Files?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/03_why_two_main_files.md)
+   * *Why `cmd/server/main.go` vs root `main.go`?*
+   * *Standard Go project layout explained.*
+
+4. [**04. Where and How to Use Goroutines in a Backend API**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/04_goroutines_where_and_how_to_use.md)
+   * *What are goroutines and how do they work?*
+   * *Where are they already running in our project?*
+   * *Real-world examples: Fire-and-forget emails, concurrent fan-out.*
+
+5. [**05. Go vs Node.js vs Java: Key Differences & Benefits**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/05_go_vs_nodejs_vs_java.md)
+   * *Detailed comparison of memory, startup speed, concurrency, and deployment.*
+   * *Why companies choose Go over Node.js and Java.*
+
+6. [**06. Why Go Uses `error` and `if err != nil` (Instead of `try / catch`)**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/06_why_errors_and_err_not_nil.md)
+   * *Why does Go not have `try / catch / throw`?*
+   * *The philosophy of explicit error handling.*
+   * *Comparison with Java/JavaScript exception handling.*
