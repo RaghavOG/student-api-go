@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+bin/
+tmp/
+*.log
+*.exe
+*.test
+coverage.out
+.DS_Store
+Thumbs.db

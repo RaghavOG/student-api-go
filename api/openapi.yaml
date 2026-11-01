@@ -1,0 +1,265 @@
+openapi: 3.0.3
+info:
+  title: Student Management API
+  description: High-performance, production-grade Go RESTful API for Student CRUD operations.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      description: Returns health status and server uptime.
+      responses:
+        '200':
+          description: Service is healthy.
+  /readyz:
+    get:
+      summary: Readiness probe
+      description: Returns service readiness status.
+      responses:
+        '200':
+          description: Service is ready to receive traffic.
+  /api/v1/students:
+    get:
+      summary: List students
+      description: Retrieve students with pagination, search, and department/status filtering.
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: department
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive, suspended, graduated]
+        - name: sort_by
+          in: query
+          schema:
+            type: string
+            enum: [name, first_name, last_name, email, gpa, age, department, created_at]
+        - name: sort_order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+      responses:
+        '200':
+          description: List of students with pagination metadata.
+    post:
+      summary: Create student
+      description: Register a new student record.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateStudentRequest'
+      responses:
+        '201':
+          description: Student created successfully.
+        '400':
+          description: Bad request or malformed JSON.
+        '409':
+          description: Email already in use.
+        '422':
+          description: Validation errors on fields.
+  /api/v1/students/{id}:
+    get:
+      summary: Get student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Student found.
+        '404':
+          description: Student not found.
+    put:
+      summary: Replace student
+      description: Full update of an existing student.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStudentRequest'
+      responses:
+        '200':
+          description: Student updated successfully.
+        '404':
+          description: Student not found.
+        '409':
+          description: Email conflict.
+        '422':
+          description: Validation failure.
+    patch:
+      summary: Partially update student
+      description: Update only the provided fields of a student.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchStudentRequest'
+      responses:
+        '200':
+          description: Student patched successfully.
+        '404':
+          description: Student not found.
+        '409':
+          description: Email conflict.
+        '422':
+          description: Validation failure.
+    delete:
+      summary: Delete student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Student deleted successfully.
+        '404':
+          description: Student not found.
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        age:
+          type: integer
+        department:
+          type: string
+        gpa:
+          type: number
+        status:
+          type: string
+          enum: [active, inactive, suspended, graduated]
+        enrollment_date:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    CreateStudentRequest:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - email
+        - age
+        - department
+        - gpa
+        - enrollment_date
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        age:
+          type: integer
+        department:
+          type: string
+        gpa:
+          type: number
+        status:
+          type: string
+          enum: [active, inactive, suspended, graduated]
+          default: active
+        enrollment_date:
+          type: string
+          format: date
+    UpdateStudentRequest:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - email
+        - age
+        - department
+        - gpa
+        - status
+        - enrollment_date
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        age:
+          type: integer
+        department:
+          type: string
+        gpa:
+          type: number
+        status:
+          type: string
+        enrollment_date:
+          type: string
+    PatchStudentRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        age:
+          type: integer
+        department:
+          type: string
+        gpa:
+          type: number
+        status:
+          type: string
+        enrollment_date:
+          type: string
