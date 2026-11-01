@@ -56,3 +56,9 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
     * *Case studies: Uber, Twitch, Monzo Bank, Netflix, Docker/Kubernetes.*
     * *Concrete metrics: Latency drop from 100ms to 5ms, 80% RAM reduction.*
     * *The 4 ideal production scenes where Go is the uncontested winner.*
+
+12. [**12. Disk Size vs RAM Usage — What Does "~30MB in RAM" Really Mean?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/12_ram_usage_and_runtime_footprint.md)
+    * *The difference between file size on disk (SSD) and working memory (RAM).*
+    * *Why Node.js takes ~100MB RAM (V8 browser engine + AST parsing).*
+    * *Why Java takes ~500MB RAM (JVM Heap + Spring proxies).*
+    * *What a "cloud node" is and how packing 300 Go services saves thousands of dollars.*
