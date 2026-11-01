@@ -21,8 +21,23 @@ func NewHealthHandler(version string) *HealthHandler {
 
 // RegisterRoutes attaches probe routes to an http.ServeMux.
 func (h *HealthHandler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /{$}", h.Root)
 	mux.HandleFunc("GET /healthz", h.Liveness)
 	mux.HandleFunc("GET /readyz", h.Readiness)
+}
+
+// Root handles GET / (exact match) and returns API service information.
+func (h *HealthHandler) Root(w http.ResponseWriter, r *http.Request) {
+	WriteJSON(w, http.StatusOK, map[string]any{
+		"name":        "Student Management API",
+		"version":     h.version,
+		"status":      "running",
+		"endpoints": map[string]string{
+			"health":   "/healthz",
+			"ready":    "/readyz",
+			"students": "/api/v1/students",
+		},
+	}, nil)
 }
 
 // Liveness handles GET /healthz (Kubernetes / Docker liveness probe).

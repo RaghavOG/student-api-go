@@ -53,9 +53,24 @@ func setupTestServer() *testServer {
 func TestHealthEndpoints(t *testing.T) {
 	ts := setupTestServer()
 
-	// Test /healthz
-	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	// Test GET /
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	rec := httptest.NewRecorder()
+	ts.handler.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 from GET /, got %d", rec.Code)
+	}
+
+	var rootBody map[string]any
+	_ = json.NewDecoder(rec.Body).Decode(&rootBody)
+	if rootBody["success"] != true {
+		t.Errorf("expected success true for root endpoint, got %v", rootBody["success"])
+	}
+
+	// Test /healthz
+	req = httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	rec = httptest.NewRecorder()
 	ts.handler.ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
