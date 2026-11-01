@@ -31,3 +31,8 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
    * *Why does Go not have `try / catch / throw`?*
    * *The philosophy of explicit error handling.*
    * *Comparison with Java/JavaScript exception handling.*
+
+7. [**07. What Does `defer` Mean? And What Are `*` and `&`?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/07_defer_pointers_and_memory.md)
+   * *How pointers work in Go (`&` address-of vs `*` dereference).*
+   * *Why Go uses pointers (mutability, efficiency, optional fields in PATCH).*
+   * *What `defer` does and why it prevents memory leaks and deadlocks.*
