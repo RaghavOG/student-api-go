@@ -68,3 +68,9 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
     * *Why Node.js freezes on CPU tasks despite its async event loop.*
     * *Why Java's thread-per-request model burns gigabytes of RAM for thread stacks.*
     * *How Go's M:N scheduler handles 5,000 requests in just 10MB of RAM.*
+
+14. [**14. The Other Side of the Coin — Why Isn't Go Used for Everything?**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/14_why_not_go_tradeoffs_and_weaknesses.md)
+    * *Why enterprise giants still choose Java (30-year ecosystem, Hibernate, OOP, Virtual Threads).*
+    * *Why startups choose Node.js / TypeScript (Fullstack JS, MVP velocity, Next.js SSR).*
+    * *The real downsides of Go (`if err != nil` boilerplate, no inheritance, minimal syntax).*
+    * *The ultimate decision matrix: When to pick Go vs Java vs Node vs Python.*
