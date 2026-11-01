@@ -62,3 +62,9 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
     * *Why Node.js takes ~100MB RAM (V8 browser engine + AST parsing).*
     * *Why Java takes ~500MB RAM (JVM Heap + Spring proxies).*
     * *What a "cloud node" is and how packing 300 Go services saves thousands of dollars.*
+
+13. [**13. Concurrency Deep Dive — How Node.js, Java, and Go Handle 3-Second Requests**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/13_concurrency_deep_dive_node_vs_java_vs_go.md)
+    * *The 3-step scenario: 1s DB query, 1s async API, 1s sync CPU math.*
+    * *Why Node.js freezes on CPU tasks despite its async event loop.*
+    * *Why Java's thread-per-request model burns gigabytes of RAM for thread stacks.*
+    * *How Go's M:N scheduler handles 5,000 requests in just 10MB of RAM.*
