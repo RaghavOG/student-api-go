@@ -74,3 +74,16 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
     * *Why startups choose Node.js / TypeScript (Fullstack JS, MVP velocity, Next.js SSR).*
     * *The real downsides of Go (`if err != nil` boilerplate, no inheritance, minimal syntax).*
     * *The ultimate decision matrix: When to pick Go vs Java vs Node vs Python.*
+
+15. [**15. The M:N Scheduler Model**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/15_the_mn_scheduler_model.md)
+    * *The GMP triad (Goroutines, Machines, Processors) and work stealing.*
+    * *Comparison with 1:1 (Java) and 1:N (Node.js) models.*
+
+16. [**16. Go Interview Questions & Mastery**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/16_go_interview_questions_mastery.md)
+    * *Top Senior/Mid Go interview questions with exact answers.*
+    * *Escape analysis, channel internals, data race detection, and slice growth.*
+
+17. [**17. How to Present and Explain This Go Project in Interviews**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/17_how_to_explain_this_project_in_interviews.md)
+    * *The 30-second elevator pitch.*
+    * *Architectural walkthrough of every layer and the engineering "why".*
+    * *Top follow-up interview questions and ideal answers.*
