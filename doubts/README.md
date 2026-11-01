@@ -51,3 +51,8 @@ This folder contains dedicated, easy-to-read answers to all the questions asked 
     * *How functions capture variables from outer scopes.*
     * *Counter generator example.*
     * *Real-world usage: HTTP middleware factories and goroutines.*
+
+11. [**11. Production Scenes & Real-World Case Studies of Using Go**](file:///C:/Users/Raghav%20Singla/Desktop/linux/java-spring-learn/doubts/11_production_scenes_and_case_studies.md)
+    * *Case studies: Uber, Twitch, Monzo Bank, Netflix, Docker/Kubernetes.*
+    * *Concrete metrics: Latency drop from 100ms to 5ms, 80% RAM reduction.*
+    * *The 4 ideal production scenes where Go is the uncontested winner.*
